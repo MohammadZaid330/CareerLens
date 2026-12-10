@@ -1,8 +1,8 @@
 # 🚀 CareerLens — AI-Powered Resume Scoring & Adaptive Career Guidance Platform
 
-\<p align="center">   \<strong>An intelligent career platform for resume analysis, ATS scoring, skill gap detection, and personalized career guidance.\</strong> \</p>
+An intelligent career platform for resume analysis, ATS scoring, skill gap detection, and personalized career guidance.
 
-\<p align="center">   🌐 \<strong>Live Website:\</strong>   \<a href="[https://career-lens-pearl.vercel.app/](https://career-lens-pearl.vercel.app/)">CareerLens\</a> \</p>
+🌐 **Live Website:** [CareerLens](https://career-lens-pearl.vercel.app/)
 
 ---
 
@@ -70,14 +70,12 @@ The platform helps students and job seekers understand their resume performance,
 ## 🛠️ Technology Stack
 
 ### Frontend
-
 - Next.js
 - React
 - TypeScript
 - Tailwind CSS
 
 ### Backend
-
 - Python
 - FastAPI
 - SQLAlchemy
@@ -85,14 +83,12 @@ The platform helps students and job seekers understand their resume performance,
 - JWT Authentication
 
 ### Database & Storage
-
 - PostgreSQL
 - Supabase
 - Supabase Storage
 - SQLite (local development fallback)
 
 ### AI & Resume Processing
-
 - Deterministic ATS Algorithm
 - Resume Parsing
 - Skill Extraction
@@ -101,8 +97,8 @@ The platform helps students and job seekers understand their resume performance,
 - Candidate Matching Engine
 
 ### Deployment & Tools
-
-- Git & GitHub
+- Git
+- GitHub
 - Vercel
 - Render
 - Supabase
@@ -159,14 +155,9 @@ Make sure you have installed:
 - Node.js and npm
 - Git
 
-### 1. Clone the Repository
+### 1. Setup Backend
 
-```bash
-git clone https://github.com/MohammadZaid330/CareerLens.git
-cd CareerLens
-```
-
-### 2. Setup Backend
+Open the project directory and navigate to the backend folder:
 
 ```bash
 cd backend
@@ -185,19 +176,13 @@ Backend runs at:
 http://127.0.0.1:8000
 ```
 
-### 3. Setup Frontend
+### 2. Setup Frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
 npm install
-```
-
-Create or configure the frontend environment variable:
-
-```env
-NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1
 ```
 
 Start the frontend:
@@ -212,7 +197,7 @@ Frontend runs at:
 http://localhost:3000
 ```
 
-### 4. Run Tests
+### 3. Run Tests
 
 From the backend directory:
 
@@ -222,40 +207,15 @@ python -m pytest tests/test_ats_engine.py -v
 
 ---
 
-## 🔐 Environment Configuration
-
-The application uses environment variables for configuration.
-
-### Backend Variables
-
-| Variable                    | Purpose                          |
-| --------------------------- | -------------------------------- |
-| `PORT`                      | Backend server port              |
-| `SECRET_KEY`                | JWT authentication secret        |
-| `DATABASE_URL`              | Database connection              |
-| `CORS_ORIGINS`              | Allowed frontend origins         |
-| `SUPABASE_URL`              | Supabase project URL             |
-| `SUPABASE_SERVICE_ROLE_KEY` | Private Supabase server-side key |
-
-### Frontend Variables
-
-| Variable              | Purpose              |
-| --------------------- | -------------------- |
-| `NEXT_PUBLIC_API_URL` | Backend API endpoint |
-
-**Security Notice:** Never commit actual database passwords, JWT secrets, or Supabase Secret Keys to GitHub. Use environment variables for production configuration.
-
----
-
 ## 👤 Demo Accounts
 
 The following demo accounts are available:
 
-| Role      | Email                                                          | Password    |
-| --------- | -------------------------------------------------------------- | ----------- |
-| Student   | [student@careerlens.demo](mailto\:student@careerlens.demo)     | password123 |
-| Recruiter | [recruiter@careerlens.demo](mailto\:recruiter@careerlens.demo) | password123 |
-| Admin     | [admin@careerlens.demo](mailto\:admin@careerlens.demo)         | password123 |
+| Role | Email | Password |
+|---|---|---|
+| Student | student@careerlens.demo | password123 |
+| Recruiter | recruiter@careerlens.demo | password123 |
+| Admin | admin@careerlens.demo | password123 |
 
 Use demo accounts for evaluation only. Avoid uploading personal or sensitive resumes to publicly accessible demo accounts.
 
@@ -266,7 +226,6 @@ Use demo accounts for evaluation only. Avoid uploading personal or sensitive res
 The project includes automated ATS engine tests using Pytest.
 
 ```bash
-cd backend
 python -m pytest tests/test_ats_engine.py -v
 ```
 
@@ -277,21 +236,21 @@ The ATS engine is deterministic: identical resume inputs and scoring configurati
 ## 🚀 Deployment Architecture
 
 ```text
-                USER
-                  |
-                  v
-          NEXT.JS FRONTEND
-               VERCEL
-                  |
-                  v
-             FASTAPI API
-               RENDER
-                  |
-          +-------+-------+
-          |               |
-          v               v
-    POSTGRESQL       SUPABASE STORAGE
-     SUPABASE         RESUME FILES
+                 USER
+                   |
+                   v
+           NEXT.JS FRONTEND
+                VERCEL
+                   |
+                   v
+              FASTAPI API
+                RENDER
+                   |
+           +-------+-------+
+           |               |
+           v               v
+      POSTGRESQL      SUPABASE STORAGE
+       SUPABASE        RESUME FILES
 ```
 
 ---
@@ -304,6 +263,4 @@ The ATS engine is deterministic: identical resume inputs and scoring configurati
 - Connect recruiters with suitable candidates.
 - Make career guidance more transparent and accessible.
 
-\<p align="center">
-&#x20; ⭐ If you find CareerLens interesting, consider giving this repository a star!
-\</p>
+⭐ If you find CareerLens interesting, consider giving this repository a star!
