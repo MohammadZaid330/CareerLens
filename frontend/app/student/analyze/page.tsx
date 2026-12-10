@@ -120,8 +120,8 @@ export default function AnalyzeResumePage() {
             <Sparkles className="w-4 h-4 text-blue-400" />
             <span>Deterministic ATS Resume Engine</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">Upload Your Resume</h1>
-          <p className="text-gray-400 text-sm mt-2">Get an explainable 100-point score, skill gap breakdown, and personalized roadmap.</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)]">Upload Your Resume</h1>
+          <p className="text-[var(--text-secondary)] text-sm mt-2">Get an explainable 100-point score, skill gap breakdown, and personalized roadmap.</p>
         </div>
 
         {error && (
@@ -134,17 +134,17 @@ export default function AnalyzeResumePage() {
         <form onSubmit={handleSubmit} className="space-y-8">
           
           {/* Target Role Selector */}
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
-            <label className="block text-sm font-bold text-white mb-1 flex items-center space-x-2">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
+            <label className="block text-sm font-bold text-[var(--text-primary)] mb-1 flex items-center space-x-2">
               <Briefcase className="w-4 h-4 text-blue-400" />
               <span>What role are you targeting? (Optional)</span>
             </label>
-            <p className="text-xs text-gray-400 mb-3">If you leave this as "I'm not sure yet", we will recommend suitable roles based on your resume evidence.</p>
+            <p className="text-xs text-[var(--text-secondary)] mb-3">If you leave this as "I'm not sure yet", we will recommend suitable roles based on your resume evidence.</p>
 
             <select
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
-              className="w-full bg-gray-900 border border-gray-700 text-white text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition cursor-pointer"
+              className="w-full bg-[var(--input-bg)] border border-[var(--card-border)] text-[var(--text-primary)] text-sm rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 transition cursor-pointer"
             >
               <option value="I'm not sure yet">I’m not sure yet (Recommend roles for me)</option>
               {roles.map((r) => (
@@ -154,8 +154,8 @@ export default function AnalyzeResumePage() {
           </div>
 
           {/* Drag & Drop File Upload Box */}
-          <div className="glass-card p-8 rounded-2xl border border-gray-800">
-            <label className="block text-sm font-bold text-white mb-2">Upload Resume File (PDF or DOCX)</label>
+          <div className="glass-card p-8 rounded-2xl border border-[var(--card-border)]">
+            <label className="block text-sm font-bold text-[var(--text-primary)] mb-2">Upload Resume File (PDF or DOCX)</label>
 
             <div
               onDragOver={handleDragOver}
@@ -166,7 +166,7 @@ export default function AnalyzeResumePage() {
                   ? 'border-blue-500 bg-blue-500/10' 
                   : file 
                   ? 'border-emerald-500/50 bg-emerald-500/5' 
-                  : 'border-gray-700 hover:border-blue-500/60 bg-gray-900/40'
+                  : 'border-[var(--card-border)] hover:border-blue-500/60 bg-[var(--input-bg)]'
               }`}
             >
               <input
@@ -183,9 +183,9 @@ export default function AnalyzeResumePage() {
                     <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                       <FileText className="w-6 h-6" />
                     </div>
-                    <span className="font-bold text-white text-sm">{file.name}</span>
+                    <span className="font-bold text-[var(--text-primary)] text-sm">{file.name}</span>
                     <span className="text-xs text-emerald-400">{(file.size / 1024).toFixed(1)} KB — Ready to analyze</span>
-                    <span className="text-xs text-gray-400 underline mt-1">Click to replace file</span>
+                    <span className="text-xs text-[var(--text-secondary)] underline mt-1">Click to replace file</span>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center space-y-3">
@@ -193,8 +193,8 @@ export default function AnalyzeResumePage() {
                       <UploadCloud className="w-7 h-7" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-white">Click to upload or drag & drop</p>
-                      <p className="text-xs text-gray-400 mt-1">PDF or DOCX format (Max 10MB)</p>
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">Click to upload or drag & drop</p>
+                      <p className="text-xs text-[var(--text-secondary)] mt-1">PDF or DOCX format (Max 10MB)</p>
                     </div>
                   </div>
                 )}
@@ -203,18 +203,18 @@ export default function AnalyzeResumePage() {
           </div>
 
           {/* Optional Job Description Box */}
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
-            <label className="block text-sm font-bold text-white mb-1">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
+            <label className="block text-sm font-bold text-[var(--text-primary)] mb-1">
               Target Job Description (Optional)
             </label>
-            <p className="text-xs text-gray-400 mb-3">Paste a specific job posting text to compare keyword coverage directly.</p>
+            <p className="text-xs text-[var(--text-secondary)] mb-3">Paste a specific job posting text to compare keyword coverage directly.</p>
 
             <textarea
               rows={4}
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
               placeholder="Paste job description keywords, requirements, or responsibilities here..."
-              className="w-full bg-gray-900 border border-gray-700 text-white text-xs rounded-xl p-3 focus:outline-none focus:border-blue-500 transition"
+              className="w-full bg-[var(--input-bg)] border border-[var(--card-border)] text-[var(--text-primary)] text-xs rounded-xl p-3 focus:outline-none focus:border-blue-500 transition"
             />
           </div>
 

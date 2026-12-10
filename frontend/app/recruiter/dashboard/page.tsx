@@ -61,11 +61,11 @@ export default function RecruiterDashboard() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
         
         {/* Recruiter Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--card-border)] pb-6">
           <div>
             <span className="text-xs text-indigo-400 font-semibold uppercase tracking-wider">Employer Platform</span>
-            <h1 className="text-3xl font-extrabold text-white mt-1">Recruiter & HR Portal</h1>
-            <p className="text-xs text-gray-400 mt-1">Manage job openings, search verified candidate profiles, and track candidate contacts.</p>
+            <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mt-1">Recruiter & HR Portal</h1>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">Manage job openings, search verified candidate profiles, and track candidate contacts.</p>
           </div>
 
           <Link
@@ -79,35 +79,35 @@ export default function RecruiterDashboard() {
 
         {/* Stats Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-semibold text-gray-400 uppercase">Active Jobs</span>
+              <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase">Active Jobs</span>
               <Briefcase className="w-5 h-5 text-blue-400" />
             </div>
-            <span className="text-3xl font-extrabold text-white">{jobs.length}</span>
+            <span className="text-3xl font-extrabold text-[var(--text-primary)]">{jobs.length}</span>
           </div>
 
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-semibold text-gray-400 uppercase">Matched Candidates</span>
+              <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase">Matched Candidates</span>
               <Users className="w-5 h-5 text-indigo-400" />
             </div>
-            <span className="text-3xl font-extrabold text-white">{candidates.length}</span>
+            <span className="text-3xl font-extrabold text-[var(--text-primary)]">{candidates.length}</span>
           </div>
 
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-semibold text-gray-400 uppercase">Contact Requests</span>
+              <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase">Contact Requests</span>
               <MessageSquare className="w-5 h-5 text-emerald-400" />
             </div>
-            <span className="text-3xl font-extrabold text-white">{contacts.length}</span>
+            <span className="text-3xl font-extrabold text-[var(--text-primary)]">{contacts.length}</span>
           </div>
         </div>
 
         {/* Candidate Search & Top Matches */}
-        <div className="glass-card p-6 rounded-2xl border border-gray-800">
+        <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
           <div className="flex justify-between items-center mb-6">
-            <h3 className="font-bold text-white text-lg flex items-center space-x-2">
+            <h3 className="font-bold text-[var(--text-primary)] text-lg flex items-center space-x-2">
               <Users className="w-5 h-5 text-blue-400" />
               <span>Top Candidate Profile Matches</span>
             </h3>
@@ -119,19 +119,19 @@ export default function RecruiterDashboard() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {candidates.slice(0, 4).map((cand, idx) => (
-              <div key={idx} className="bg-gray-900/60 p-4 rounded-xl border border-gray-800 flex justify-between items-start">
+              <div key={idx} className="bg-[var(--input-bg)] p-4 rounded-xl border border-[var(--card-border)] flex justify-between items-start">
                 <div>
                   <div className="flex items-center space-x-2">
-                    <h4 className="font-bold text-white text-sm">{cand.full_name}</h4>
+                    <h4 className="font-bold text-[var(--text-primary)] text-sm">{cand.full_name}</h4>
                     <span className="bg-emerald-500/20 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded">
                       {cand.match_score}% Job Profile Match
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">{cand.headline}</p>
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">{cand.headline}</p>
 
                   <div className="flex flex-wrap gap-1 mt-3">
                     {cand.matched_skills?.map((s: string, sIdx: number) => (
-                      <span key={sIdx} className="bg-blue-500/10 text-blue-300 text-[10px] px-2 py-0.5 rounded">
+                      <span key={sIdx} className="bg-blue-500/10 text-blue-400 text-[10px] px-2 py-0.5 rounded border border-blue-500/20">
                         ✓ {s}
                       </span>
                     ))}

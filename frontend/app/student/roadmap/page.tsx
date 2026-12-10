@@ -37,22 +37,22 @@ function RoadmapContent() {
   return (
     <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
       {/* Header & Role Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--card-border)] pb-6">
         <div>
           <div className="inline-flex items-center space-x-2 bg-purple-500/10 border border-purple-500/20 px-3 py-1 rounded-full text-xs text-purple-300 mb-2 font-semibold">
             <Map className="w-4 h-4 text-purple-400" />
             <span>Adaptive Career Roadmap Generator</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white">Personalized Learning Roadmap</h1>
-          <p className="text-xs text-gray-400 mt-1">Adaptive schedule tailored to your current skill gaps. Already mastered topics are automatically skipped.</p>
+          <h1 className="text-3xl font-extrabold text-[var(--text-primary)]">Personalized Learning Roadmap</h1>
+          <p className="text-xs text-[var(--text-secondary)] mt-1">Adaptive schedule tailored to your current skill gaps. Already mastered topics are automatically skipped.</p>
         </div>
 
         <div className="w-full sm:w-64">
-          <label className="block text-xs font-semibold text-gray-400 mb-1">Target Role:</label>
+          <label className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">Target Role:</label>
           <select
             value={targetRole}
             onChange={(e) => setTargetRole(e.target.value)}
-            className="w-full bg-gray-900 border border-gray-700 text-white text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-blue-500"
+            className="w-full bg-[var(--input-bg)] border border-[var(--card-border)] text-[var(--text-primary)] text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-blue-500"
           >
             {roles.map(r => (
               <option key={r.id} value={r.title}>{r.title}</option>
@@ -67,28 +67,28 @@ function RoadmapContent() {
           <div key={idx} className="relative pl-14 md:pl-20">
             
             {/* Phase Number Badge */}
-            <div className="absolute left-2 md:left-4 top-0 w-8 h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-lg shadow-blue-500/20 border-2 border-[#0b0f17]">
+            <div className="absolute left-2 md:left-4 top-0 w-8 h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-lg shadow-blue-500/20 border-2 border-[var(--bg-primary)]">
               {step.phase_number}
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-gray-800 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-800/80 pb-3">
-                <h3 className="text-lg font-bold text-white flex items-center space-x-2">
+            <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)] space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+                <h3 className="text-lg font-bold text-[var(--text-primary)] flex items-center space-x-2">
                   <span>Phase {step.phase_number} — {step.phase_title}</span>
                 </h3>
-                <span className="text-xs bg-indigo-500/20 text-indigo-300 font-medium px-3 py-1 rounded-full border border-indigo-500/30 flex items-center space-x-1.5 w-fit">
+                <span className="text-xs bg-indigo-500/20 text-indigo-400 font-medium px-3 py-1 rounded-full border border-indigo-500/30 flex items-center space-x-1.5 w-fit">
                   <Clock className="w-3.5 h-3.5" />
                   <span>Duration: {step.duration}</span>
                 </span>
               </div>
 
-              <p className="text-xs text-gray-300 leading-relaxed">{step.description}</p>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{step.description}</p>
 
               <div className="pt-2">
-                <span className="text-xs font-semibold text-gray-400 block mb-2">Skills & Topics To Master:</span>
+                <span className="text-xs font-semibold text-[var(--text-secondary)] block mb-2">Skills & Topics To Master:</span>
                 <div className="flex flex-wrap gap-2">
                   {step.skills_to_learn?.map((s: string, sIdx: number) => (
-                    <span key={sIdx} className="bg-blue-500/10 text-blue-300 text-xs px-3 py-1 rounded-lg border border-blue-500/20 font-medium">
+                    <span key={sIdx} className="bg-blue-500/10 text-blue-400 text-xs px-3 py-1 rounded-lg border border-blue-500/20 font-medium">
                       • {s}
                     </span>
                   ))}

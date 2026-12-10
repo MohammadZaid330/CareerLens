@@ -74,19 +74,19 @@ export default function ATSReportPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
         
         {/* Header Title & Actions */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--card-border)] pb-6">
           <div>
             <span className="text-xs text-blue-400 font-semibold uppercase tracking-wider">ATS Audit Dashboard</span>
-            <h1 className="text-3xl font-extrabold text-white mt-1">
+            <h1 className="text-3xl font-extrabold text-[var(--text-primary)] mt-1">
               Resume Analysis Report {report.target_role ? `— ${report.target_role}` : ''}
             </h1>
-            <p className="text-xs text-gray-400 mt-1">Analyzed on {new Date(report.created_at).toLocaleDateString()}</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">Analyzed on {new Date(report.created_at).toLocaleDateString()}</p>
           </div>
 
           <div className="flex items-center space-x-3">
             <button 
               onClick={() => window.print()}
-              className="glass-card hover:bg-white/10 text-gray-300 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center space-x-2 transition"
+              className="glass-card hover:bg-white/10 text-[var(--text-primary)] px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center space-x-2 transition"
             >
               <Download className="w-4 h-4" />
               <span>Download Report</span>
@@ -105,16 +105,16 @@ export default function ATSReportPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Main Score Gauge Box */}
-          <div className="glass-card p-8 rounded-3xl border border-gray-800 text-center flex flex-col justify-center items-center relative overflow-hidden">
+          <div className="glass-card p-8 rounded-3xl border border-[var(--card-border)] text-center flex flex-col justify-center items-center relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Overall ATS Score</span>
+            <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider mb-2">Overall ATS Score</span>
             
             <div className="relative my-4 flex items-center justify-center">
-              <div className="w-44 h-44 rounded-full border-8 border-gray-800 flex items-center justify-center relative">
+              <div className="w-44 h-44 rounded-full border-8 border-[var(--card-border)] flex items-center justify-center relative">
                 <div className="text-center">
-                  <span className="text-5xl font-black text-white tracking-tight">{report.ats_score}</span>
-                  <span className="block text-sm text-gray-400 font-semibold">/ 100</span>
+                  <span className="text-5xl font-black text-[var(--text-primary)] tracking-tight">{report.ats_score}</span>
+                  <span className="block text-sm text-[var(--text-muted)] font-semibold">/ 100</span>
                 </div>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function ATSReportPage() {
             </span>
 
             {/* ATS Disclaimer */}
-            <div className="mt-6 text-[11px] text-gray-400 bg-gray-900/60 p-3 rounded-xl border border-gray-800 text-left flex items-start space-x-2">
+            <div className="mt-6 text-[11px] text-[var(--text-secondary)] bg-[var(--input-bg)] p-3 rounded-xl border border-[var(--card-border)] text-left flex items-start space-x-2">
               <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
               <span>
                 Your ATS score is calculated using our defined resume-analysis criteria. It is an estimate of resume compatibility and does not guarantee a score used by any specific employer’s ATS.
@@ -133,8 +133,8 @@ export default function ATSReportPage() {
           </div>
 
           {/* Category Score Breakdown */}
-          <div className="lg:col-span-2 glass-card p-8 rounded-3xl border border-gray-800">
-            <h2 className="text-lg font-bold text-white mb-6 flex items-center space-x-2">
+          <div className="lg:col-span-2 glass-card p-8 rounded-3xl border border-[var(--card-border)]">
+            <h2 className="text-lg font-bold text-[var(--text-primary)] mb-6 flex items-center space-x-2">
               <BarChart2 className="w-5 h-5 text-blue-400" />
               <span>Weighted Category Score Breakdown</span>
             </h2>
@@ -145,12 +145,12 @@ export default function ATSReportPage() {
                 return (
                   <div key={catName}>
                     <div className="flex justify-between items-center text-sm mb-1.5">
-                      <span className="font-semibold text-gray-200">{catName}</span>
-                      <span className="font-bold text-white">
-                        {scores.earned} <span className="text-gray-400 font-normal">/ {scores.max} pts</span>
+                      <span className="font-semibold text-[var(--text-secondary)]">{catName}</span>
+                      <span className="font-bold text-[var(--text-primary)]">
+                        {scores.earned} <span className="text-[var(--text-muted)] font-normal">/ {scores.max} pts</span>
                       </span>
                     </div>
-                    <div className="w-full bg-gray-900 rounded-full h-3 p-0.5 border border-gray-800">
+                    <div className="w-full bg-[var(--input-bg)] rounded-full h-3 p-0.5 border border-[var(--card-border)]">
                       <div 
                         className={`h-2 rounded-full transition-all duration-500 ${
                           percentage >= 80 ? 'bg-emerald-500' : percentage >= 60 ? 'bg-blue-500' : 'bg-amber-500'
@@ -170,15 +170,15 @@ export default function ATSReportPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
           {/* Strengths List */}
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
-            <h3 className="text-base font-bold text-emerald-400 mb-4 flex items-center space-x-2">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
+            <h3 className="text-base font-bold text-emerald-500 mb-4 flex items-center space-x-2">
               <CheckCircle2 className="w-5 h-5" />
               <span>Strengths Detected ({report.strengths?.length || 0})</span>
             </h3>
             <ul className="space-y-3 text-sm">
               {report.strengths?.map((str: string, idx: number) => (
-                <li key={idx} className="flex items-start space-x-2.5 text-gray-300 bg-emerald-500/5 p-3 rounded-xl border border-emerald-500/10">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start space-x-2.5 text-[var(--text-secondary)] bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20">
+                  <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   <span>{str}</span>
                 </li>
               ))}
@@ -186,15 +186,15 @@ export default function ATSReportPage() {
           </div>
 
           {/* Problems Found List */}
-          <div className="glass-card p-6 rounded-2xl border border-gray-800">
-            <h3 className="text-base font-bold text-amber-400 mb-4 flex items-center space-x-2">
+          <div className="glass-card p-6 rounded-2xl border border-[var(--card-border)]">
+            <h3 className="text-base font-bold text-amber-500 mb-4 flex items-center space-x-2">
               <AlertTriangle className="w-5 h-5" />
               <span>Problems Found ({report.problems?.length || 0})</span>
             </h3>
             <ul className="space-y-3 text-sm">
               {report.problems?.map((prob: string, idx: number) => (
-                <li key={idx} className="flex items-start space-x-2.5 text-gray-300 bg-amber-500/5 p-3 rounded-xl border border-amber-500/10">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start space-x-2.5 text-[var(--text-secondary)] bg-amber-500/10 p-3 rounded-xl border border-amber-500/20">
+                  <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                   <span>{prob}</span>
                 </li>
               ))}
@@ -204,29 +204,29 @@ export default function ATSReportPage() {
         </div>
 
         {/* Actionable Recommendations Box */}
-        <div className="glass-card p-8 rounded-3xl border border-gray-800">
-          <h3 className="text-lg font-bold text-white mb-4 flex items-center space-x-2">
-            <Lightbulb className="w-5 h-5 text-amber-400" />
+        <div className="glass-card p-8 rounded-3xl border border-[var(--card-border)]">
+          <h3 className="text-lg font-bold text-[var(--text-primary)] mb-4 flex items-center space-x-2">
+            <Lightbulb className="w-5 h-5 text-amber-500" />
             <span>Recommended Actionable Improvements</span>
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {report.suggestions?.map((sug: string, idx: number) => (
-              <div key={idx} className="bg-gray-900/60 p-4 rounded-xl border border-gray-800 flex items-start space-x-3">
+              <div key={idx} className="bg-[var(--input-bg)] p-4 rounded-xl border border-[var(--card-border)] flex items-start space-x-3">
                 <span className="w-6 h-6 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
-                <p className="text-xs text-gray-300 leading-relaxed">{sug}</p>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{sug}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Next Steps CTA Bar */}
-        <div className="bg-gradient-to-r from-blue-900/40 via-indigo-900/40 to-purple-900/40 border border-blue-500/30 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="glass-card border border-blue-500/30 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="text-base font-bold text-white">Ready for your personalized career roadmap?</h4>
-            <p className="text-xs text-gray-300 mt-1">Discover skill gaps and tailored learning modules based on your parsed skills.</p>
+            <h4 className="text-base font-bold text-[var(--text-primary)]">Ready for your personalized career roadmap?</h4>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">Discover skill gaps and tailored learning modules based on your parsed skills.</p>
           </div>
           <div className="flex space-x-3">
             <button

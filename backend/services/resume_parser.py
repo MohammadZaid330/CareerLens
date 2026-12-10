@@ -54,7 +54,6 @@ def parse_resume_structure(text: str) -> Tuple[Dict[str, Any], Dict[str, str]]:
         contact_info["email"] = email_match.group(0)
 
     # Extract Phone (Robust multi-pattern detection for Indian & International formats)
-    # 1. Look for explicit contact/phone labels first
     label_pattern = r'(?:phone|mobile|tel|contact|ph|cell)\s*(?:no\.?|num|number)?\s*[:.-]?\s*(\+?\d[\d\s\(\)\.\-]{7,20}\d)'
     label_match = re.search(label_pattern, text, re.IGNORECASE)
     if label_match:
@@ -67,6 +66,7 @@ def parse_resume_structure(text: str) -> Tuple[Dict[str, Any], Dict[str, str]]:
         phone_patterns = [
             r'\+\d{1,4}[-.\s]?(?:\(\d{1,5}\)[-.\s]?)?\d{1,5}[-.\s]?\d{2,5}[-.\s]?\d{3,5}',
             r'\(?\d{3,5}\)?[-.\s]?\d{2,5}[-.\s]?\d{3,5}',
+            r'\b[6-9]\d{9}\b',
             r'\b\d{10,12}\b'
         ]
         for pattern in phone_patterns:
@@ -88,20 +88,36 @@ def parse_resume_structure(text: str) -> Tuple[Dict[str, Any], Dict[str, str]]:
         contact_info["github"] = github_match.group(0)
 
     portfolio_match = re.search(r'(https?://)?([\w-]+\.)+(com|io|dev|me|tech)/?', text, re.IGNORECASE)
-    if portfolio_match and not linkedin_match and not github_match:
-        contact_info["portfolio"] = portfolio_match.group(0)
+    if portfolio_match:
+        found_url = portfolio_match.group(0)
+        if "linkedin.com" not in found_url and "github.com" not in found_url:
+            contact_info["portfolio"] = found_url
 
-    # Extract Name (Guessing first non-empty line)
+    # Smart Candidate Name Extraction (Filter out generic headers, emails, numbers, URLs)
+    invalid_header_terms = {
+        "resume", "curriculum vitae", "cv", "bio", "profile", "contact",
+        "summary", "personal info", "page 1", "phone", "email", "address", "details"
+    }
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    if lines:
-        contact_info["name"] = lines[0]
+    for line in lines[:10]:
+        line_lower = line.lower()
+        if "@" in line or "http" in line or "linkedin" in line or "github" in line or "www." in line:
+            continue
+        if re.search(r'\d', line):
+            continue
+        if any(term in line_lower for term in invalid_header_terms):
+            continue
+        words = line.split()
+        if 1 <= len(words) <= 4 and len(line) < 45 and re.match(r'^[A-Za-z\s\.\,\'-]+$', line):
+            contact_info["name"] = line
+            break
 
     # Section Headers Detection Patterns
     section_patterns = {
-        "education": r'\b(education|educational|academic|academics|qualification|qualifications|university|college|school|degree|degrees|schooling)\b',
-        "experience": r'\b(experience|experiences|work experience|employment|history|professional experience|work history|career history|internships|internship)\b',
-        "projects": r'\b(projects|project|key projects|personal projects|portfolio projects|academic projects)\b',
-        "skills": r'\b(skills|skill|technical skills|technologies|expertise|core competencies|competencies|technical expertise)\b',
+        "education": r'\b(education|educational|academic|academics|qualification|qualifications|university|college|school|degree|degrees|schooling|academic background)\b',
+        "experience": r'\b(experience|experiences|work experience|employment|history|professional experience|work history|career history|internships|internship|work background)\b',
+        "projects": r'\b(projects|project|key projects|personal projects|portfolio projects|academic projects|selected projects|relevant projects)\b',
+        "skills": r'\b(skills|skill|technical skills|technologies|expertise|core competencies|competencies|technical expertise|tech stack|tools & technologies)\b',
         "certifications": r'\b(certifications|certification|certificates|certificate|licenses|license|training|courses)\b',
         "summary": r'\b(summary|objective|profile|about me|professional summary|executive summary|overview|career objective)\b'
     }
@@ -138,7 +154,7 @@ def parse_resume_structure(text: str) -> Tuple[Dict[str, Any], Dict[str, str]]:
     # Determine sections found
     found_sections_list = []
     for k, v in sections.items():
-        if k in seen_sections or len(v.strip()) > 5:
+        if k in seen_sections or len(v.strip()) > 15:
             found_sections_list.append(k)
 
     # Robust fallback check for Education section

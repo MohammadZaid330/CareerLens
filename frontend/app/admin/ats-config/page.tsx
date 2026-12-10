@@ -64,13 +64,13 @@ export default function ATSConfigPage() {
 
       <main className="flex-1 max-w-4xl mx-auto px-4 py-10 w-full space-y-6">
         
-        <div className="border-b border-gray-800 pb-6">
+        <div className="border-b border-[var(--card-border)] pb-6">
           <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full text-xs text-blue-300 mb-2 font-semibold">
             <Sliders className="w-4 h-4 text-blue-400" />
             <span>Deterministic Scoring Algorithm Weights</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white">Live ATS Category Weight Configurator</h1>
-          <p className="text-xs text-gray-400 mt-1">Adjust backend category weights dynamically. The total must equal exactly 100 points.</p>
+          <h1 className="text-3xl font-extrabold text-[var(--text-primary)]">Live ATS Category Weight Configurator</h1>
+          <p className="text-xs text-[var(--text-secondary)] mt-1">Adjust backend category weights dynamically. The total must equal exactly 100 points.</p>
         </div>
 
         {message && (
@@ -87,19 +87,19 @@ export default function ATSConfigPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="glass-card p-8 rounded-2xl border border-gray-800 space-y-6">
+        <form onSubmit={handleSubmit} className="glass-card p-8 rounded-2xl border border-[var(--card-border)] space-y-6">
           
           {/* Total Weight Counter Header */}
-          <div className="flex justify-between items-center bg-gray-900/60 p-4 rounded-xl border border-gray-800">
-            <span className="text-sm font-bold text-white">Total Weight Sum:</span>
-            <span className={`text-2xl font-black ${Math.abs(totalWeight - 100) < 0.01 ? 'text-emerald-400' : 'text-rose-400'}`}>
+          <div className="flex justify-between items-center bg-[var(--input-bg)] p-4 rounded-xl border border-[var(--card-border)]">
+            <span className="text-sm font-bold text-[var(--text-primary)]">Total Weight Sum:</span>
+            <span className={`text-2xl font-black ${Math.abs(totalWeight - 100) < 0.01 ? 'text-emerald-500' : 'text-rose-500'}`}>
               {totalWeight.toFixed(1)} / 100 pts
             </span>
           </div>
 
           <div className="space-y-6">
             <div>
-              <div className="flex justify-between text-xs font-bold text-white mb-2">
+              <div className="flex justify-between text-xs font-bold text-[var(--text-primary)] mb-2">
                 <span>1. Resume Structure & Parsing</span>
                 <span className="text-blue-400">{structureWeight} Points</span>
               </div>
@@ -110,12 +110,12 @@ export default function ATSConfigPage() {
                 step="1"
                 value={structureWeight}
                 onChange={(e) => setStructureWeight(parseFloat(e.target.value))}
-                className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                className="w-full h-2 bg-[var(--input-bg)] rounded-lg appearance-none cursor-pointer accent-blue-500"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-bold text-white mb-2">
+              <div className="flex justify-between text-xs font-bold text-[var(--text-primary)] mb-2">
                 <span>2. Keyword & Skills Optimization</span>
                 <span className="text-blue-400">{keywordWeight} Points</span>
               </div>
@@ -126,12 +126,12 @@ export default function ATSConfigPage() {
                 step="1"
                 value={keywordWeight}
                 onChange={(e) => setKeywordWeight(parseFloat(e.target.value))}
-                className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                className="w-full h-2 bg-[var(--input-bg)] rounded-lg appearance-none cursor-pointer accent-blue-500"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-bold text-white mb-2">
+              <div className="flex justify-between text-xs font-bold text-[var(--text-primary)] mb-2">
                 <span>3. Experience & Achievement Quality</span>
                 <span className="text-blue-400">{experienceWeight} Points</span>
               </div>
@@ -142,12 +142,12 @@ export default function ATSConfigPage() {
                 step="1"
                 value={experienceWeight}
                 onChange={(e) => setExperienceWeight(parseFloat(e.target.value))}
-                className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                className="w-full h-2 bg-[var(--input-bg)] rounded-lg appearance-none cursor-pointer accent-blue-500"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-bold text-white mb-2">
+              <div className="flex justify-between text-xs font-bold text-[var(--text-primary)] mb-2">
                 <span>4. Content Quality & Conciseness</span>
                 <span className="text-blue-400">{contentWeight} Points</span>
               </div>
@@ -158,12 +158,12 @@ export default function ATSConfigPage() {
                 step="1"
                 value={contentWeight}
                 onChange={(e) => setContentWeight(parseFloat(e.target.value))}
-                className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                className="w-full h-2 bg-[var(--input-bg)] rounded-lg appearance-none cursor-pointer accent-blue-500"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-bold text-white mb-2">
+              <div className="flex justify-between text-xs font-bold text-[var(--text-primary)] mb-2">
                 <span>5. ATS Compatibility & Readability</span>
                 <span className="text-blue-400">{compatibilityWeight} Points</span>
               </div>
@@ -174,7 +174,7 @@ export default function ATSConfigPage() {
                 step="1"
                 value={compatibilityWeight}
                 onChange={(e) => setCompatibilityWeight(parseFloat(e.target.value))}
-                className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                className="w-full h-2 bg-[var(--input-bg)] rounded-lg appearance-none cursor-pointer accent-blue-500"
               />
             </div>
           </div>
