@@ -3,6 +3,7 @@ import shutil
 from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from sqlalchemy.orm import Session
+from services.storage import save_resume_file
 
 from database import get_db
 import models
@@ -34,12 +35,19 @@ async def upload_resume(
     if file_size > 10 * 1024 * 1024:  # 10 MB limit
         raise HTTPException(status_code=400, detail="File size exceeds maximum limit of 10MB.")
 
-    # Save File to Disk
-    safe_filename = f"user_{current_user.id}_{file.filename}"
-    file_path = os.path.join(UPLOAD_DIR, safe_filename)
-    with open(file_path, "wb") as f:
-        f.write(contents)
-
+    # Save Resume to Supabase Storage (or local fallback)
+    try:
+        file_path = save_resume_file(
+            contents=contents,
+            original_filename=file.filename,
+            user_id=current_user.id,
+            content_type=file.content_type
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=502,
+            detail="Resume storage upload failed. Please try again later."
+        )
     # Extract Text & Structure
     text = extract_text_from_file(contents, file.filename)
     if not text or len(text.strip()) < 30:
