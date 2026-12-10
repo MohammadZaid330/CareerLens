@@ -1,3 +1,4 @@
+import os
 import datetime
 from typing import Optional
 from fastapi import Depends, HTTPException, status
@@ -9,7 +10,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 import models
 
-SECRET_KEY = "CAREERLENS_SUPER_SECRET_KEY_FOR_DEV_PRODUCTION"
+SECRET_KEY = os.getenv("SECRET_KEY", "local-development-only-change-me")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
 
