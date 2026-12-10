@@ -1,95 +1,309 @@
-# CareerLens — Resume Analyzer & Career Guidance Platform
+# 🚀 CareerLens — AI-Powered Resume Scoring & Adaptive Career Guidance Platform
 
-CareerLens is a full-stack SaaS platform featuring a **100% deterministic ATS scoring engine**, explainable qualitative role recommendations, skill gap analysis, adaptive career roadmaps, verified learning resources, company discovery, and a dedicated recruiter/HR portal.
+\<p align="center">   \<strong>An intelligent career platform for resume analysis, ATS scoring, skill gap detection, and personalized career guidance.\</strong> \</p>
 
----
-
-## Key Features
-
-1. **Deterministic ATS Engine (100 Points)**:
-   - Evaluates Structure & Parsing (20 pts), Keyword & Skills Optimization (30 pts), Experience Quality (20 pts), Content Quality (15 pts), and ATS Compatibility (15 pts).
-   - Backend-configurable weights. The exact same resume + configuration produces the exact same score every single time.
-2. **Student & Job Seeker Portal**:
-   - PDF / DOCX parsing, contact extraction, section identification.
-   - Qualitative Fit role recommendations (Strong Fit, Good Fit, Potential Fit, Needs Development) with evidence-based "Why" explanations.
-   - Categorized skill gap analysis (Critical, High Priority, Medium Priority, Nice to Have).
-   - 5-phase adaptive career learning roadmap skipping already mastered skills.
-   - Verified learning resources library with non-hallucinated course links.
-   - Companies hiring for user profile with "Last verified" date badges.
-3. **Company & Recruiter Portal**:
-   - Job post creation wizard with required/preferred skills.
-   - Candidate search with multi-attribute filters.
-   - Job-Profile candidate matching engine (transparent job-profile score separate from ATS score).
-   - Direct candidate contact requests.
-   - Candidate privacy settings (toggle recruiter discovery).
-4. **Admin Panel**:
-   - System stats dashboard (Users, Resumes, Active Jobs, Contact Requests, Avg ATS score).
-   - Live interactive ATS Category Weight Configurator.
-5. **1-Click Demo Mode**:
-   - Quick-switch demo logins for **Student Demo**, **Recruiter Demo**, and **Admin Demo**.
+\<p align="center">   🌐 \<strong>Live Website:\</strong>   \<a href="[https://career-lens-pearl.vercel.app/](https://career-lens-pearl.vercel.app/)">CareerLens\</a> \</p>
 
 ---
 
-## Project Structure
+## 📌 Project Overview
 
-```
+CareerLens is a full-stack career development platform featuring a **100% deterministic ATS scoring engine**, explainable role recommendations, skill gap analysis, adaptive career roadmaps, learning resources, company discovery, and dedicated recruiter functionality.
+
+The platform helps students and job seekers understand their resume performance, identify missing skills, and plan their career development.
+
+---
+
+## ✨ Key Features
+
+### 1. Deterministic ATS Scoring Engine (100 Points)
+
+- Evaluates resumes using a structured 100-point scoring system.
+- Structure & Parsing — 20 points.
+- Keyword & Skills Optimization — 30 points.
+- Experience Quality — 20 points.
+- Content Quality — 15 points.
+- ATS Compatibility — 15 points.
+- Configurable scoring weights.
+- Consistent and explainable scoring results.
+
+### 2. Student & Job Seeker Portal
+
+- PDF and DOCX resume parsing.
+- Contact information and section extraction.
+- Qualitative role recommendations.
+- Strong Fit, Good Fit, and Potential Fit classifications.
+- Evidence-based explanations for recommendations.
+- Categorized skill gap analysis.
+- Adaptive five-phase career learning roadmap.
+- Learning resources library.
+- Company discovery and hiring information.
+
+### 3. Company & Recruiter Portal
+
+- Job posting creation.
+- Required and preferred skill configuration.
+- Candidate search with multiple filters.
+- Job-profile candidate matching.
+- Transparent candidate matching scores.
+- Candidate contact requests.
+- Candidate privacy and recruiter discovery settings.
+
+### 4. Admin Dashboard
+
+- User statistics.
+- Resume statistics.
+- Active job statistics.
+- Contact request monitoring.
+- Average ATS score monitoring.
+- Interactive ATS category weight configurator.
+
+### 5. Demo Mode
+
+- Student Demo Account.
+- Recruiter Demo Account.
+- Admin Demo Account.
+- Quick access to different platform roles.
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- JWT Authentication
+
+### Database & Storage
+
+- PostgreSQL
+- Supabase
+- Supabase Storage
+- SQLite (local development fallback)
+
+### AI & Resume Processing
+
+- Deterministic ATS Algorithm
+- Resume Parsing
+- Skill Extraction
+- Career Recommendation Engine
+- Adaptive Roadmap Generation
+- Candidate Matching Engine
+
+### Deployment & Tools
+
+- Git & GitHub
+- Vercel
+- Render
+- Supabase
+
+---
+
+## 📂 Project Structure
+
+```text
+CareerLens/
+│
 ├── backend/
-│   ├── main.py                # FastAPI main application
-│   ├── database.py            # SQLite / SQLAlchemy connection engine
-│   ├── models.py              # Database models
-│   ├── schemas.py             # Typed Pydantic schemas
-│   ├── auth.py                # JWT authentication & password hashing
-│   ├── seed_data.py           # Pre-populated demo data & users
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── auth.py
+│   ├── seed_data.py
+│   │
 │   ├── services/
-│   │   ├── resume_parser.py   # PDF / DOCX text & section parser
-│   │   ├── ats_engine.py      # Deterministic 100-point ATS algorithm
-│   │   ├── skill_extractor.py # Canonical taxonomy & synonym normalizer
-│   │   ├── career_engine.py   # Qualitative fit role recommendations
-│   │   ├── roadmap_engine.py  # Adaptive roadmap generator
-│   │   └── candidate_matcher.py # Recruiter candidate profile matcher
-│   ├── routers/               # API route handlers
-│   └── tests/
-│       └── test_ats_engine.py # Pytest test suite for ATS engine
+│   │   ├── resume_parser.py
+│   │   ├── ats_engine.py
+│   │   ├── skill_extractor.py
+│   │   ├── career_engine.py
+│   │   ├── roadmap_engine.py
+│   │   ├── candidate_matcher.py
+│   │   └── storage.py
+│   │
+│   ├── routers/
+│   ├── tests/
+│   │   └── test_ats_engine.py
+│   │
+│   └── requirements.txt
+│
 ├── frontend/
-│   ├── app/                   # Next.js 14 App Router pages
-│   ├── components/            # Navbar, Footer, UI components
-│   └── lib/                   # API client & Auth utilities
-└── .env.example
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   └── package.json
+│
+├── .env.example
+└── README.md
 ```
 
 ---
 
-## Quick Start Guide
+## ⚙️ Local Installation & Setup
 
-### 1. Run Python FastAPI Backend
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.10+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/MohammadZaid330/CareerLens.git
+cd CareerLens
+```
+
+### 2. Setup Backend
 
 ```bash
 cd backend
 python -m pip install -r requirements.txt
-python main.py
 ```
-Backend API server will run at `http://127.0.0.1:8000`.
 
-### 2. Run Next.js 14 Frontend
+Start the FastAPI backend:
+
+```bash
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Backend runs at:
+
+```text
+http://127.0.0.1:8000
+```
+
+### 3. Setup Frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
 npm install
+```
+
+Create or configure the frontend environment variable:
+
+```env
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
-Frontend web application will run at `http://localhost:3000`.
 
-### 3. Run Pytest Test Suite
+Frontend runs at:
+
+```text
+http://localhost:3000
+```
+
+### 4. Run Tests
+
+From the backend directory:
+
+```bash
+python -m pytest tests/test_ats_engine.py -v
+```
+
+---
+
+## 🔐 Environment Configuration
+
+The application uses environment variables for configuration.
+
+### Backend Variables
+
+| Variable                    | Purpose                          |
+| --------------------------- | -------------------------------- |
+| `PORT`                      | Backend server port              |
+| `SECRET_KEY`                | JWT authentication secret        |
+| `DATABASE_URL`              | Database connection              |
+| `CORS_ORIGINS`              | Allowed frontend origins         |
+| `SUPABASE_URL`              | Supabase project URL             |
+| `SUPABASE_SERVICE_ROLE_KEY` | Private Supabase server-side key |
+
+### Frontend Variables
+
+| Variable              | Purpose              |
+| --------------------- | -------------------- |
+| `NEXT_PUBLIC_API_URL` | Backend API endpoint |
+
+**Security Notice:** Never commit actual database passwords, JWT secrets, or Supabase Secret Keys to GitHub. Use environment variables for production configuration.
+
+---
+
+## 👤 Demo Accounts
+
+The following demo accounts are available:
+
+| Role      | Email                                                          | Password    |
+| --------- | -------------------------------------------------------------- | ----------- |
+| Student   | [student@careerlens.demo](mailto\:student@careerlens.demo)     | password123 |
+| Recruiter | [recruiter@careerlens.demo](mailto\:recruiter@careerlens.demo) | password123 |
+| Admin     | [admin@careerlens.demo](mailto\:admin@careerlens.demo)         | password123 |
+
+Use demo accounts for evaluation only. Avoid uploading personal or sensitive resumes to publicly accessible demo accounts.
+
+---
+
+## 🧪 Testing
+
+The project includes automated ATS engine tests using Pytest.
 
 ```bash
 cd backend
 python -m pytest tests/test_ats_engine.py -v
 ```
 
+The ATS engine is deterministic: identical resume inputs and scoring configurations produce consistent results.
+
 ---
 
-## Demo Accounts
+## 🚀 Deployment Architecture
 
-- **Student Demo**: `student@careerlens.demo` / `password123`
-- **Recruiter Demo**: `recruiter@careerlens.demo` / `password123`
-- **Admin Demo**: `admin@careerlens.demo` / `password123`
+```text
+                USER
+                  |
+                  v
+          NEXT.JS FRONTEND
+               VERCEL
+                  |
+                  v
+             FASTAPI API
+               RENDER
+                  |
+          +-------+-------+
+          |               |
+          v               v
+    POSTGRESQL       SUPABASE STORAGE
+     SUPABASE         RESUME FILES
+```
+
+---
+
+## 🎯 Project Objectives
+
+- Improve resume quality through structured ATS analysis.
+- Help students identify skill gaps.
+- Provide personalized career development roadmaps.
+- Connect recruiters with suitable candidates.
+- Make career guidance more transparent and accessible.
+
+\<p align="center">
+&#x20; ⭐ If you find CareerLens interesting, consider giving this repository a star!
+\</p>
